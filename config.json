@@ -1,0 +1,16 @@
+{
+  "baseUrl": "https://fandbsports.com/register",
+  "company": "F&B Sports",
+  "welcomeMessage": "F&B Sports NFC Tag Writer",
+  "instructions": [
+    "This tool writes registration URLs to NFC tags and locks them permanently.",
+    "Tags cannot be rewritten after locking - make sure you're ready!",
+    "",
+    "Optional parameters:",
+    "  --sn <serial>    Product serial number",
+    "  --batch <id>     Production batch identifier", 
+    "  --date <yyyy-mm-dd>  Production date (defaults to today)",
+    "",
+    "Example: ./start.sh --sn A25-000123 --batch B19"
+  ]
+}
