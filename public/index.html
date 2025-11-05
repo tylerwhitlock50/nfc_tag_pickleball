@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFC Tag Writer - F&B Sports</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏷️ NFC Tag Writer</h1>
+            <p class="subtitle">F&B Sports - Production Station</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Settings & Controls -->
+            <div class="panel settings-panel">
+                <h2>⚙️ Settings</h2>
+
+                <div class="form-group">
+                    <label for="baseUrl">Base URL:</label>
+                    <input type="text" id="baseUrl" placeholder="https://fandbsports.com/register">
+                </div>
+
+                <div class="form-group">
+                    <label for="serial">Serial Number:</label>
+                    <input type="text" id="serial" placeholder="A25-000123">
+                </div>
+
+                <div class="form-group">
+                    <label for="batch">Batch ID:</label>
+                    <input type="text" id="batch" placeholder="B19">
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Production Date:</label>
+                    <input type="date" id="date">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="autoLock" checked>
+                        Auto-lock tags (irreversible)
+                    </label>
+                </div>
+
+                <button id="applySettings" class="btn btn-primary">Apply Settings</button>
+
+                <div class="reader-status">
+                    <h3>📱 Reader Status</h3>
+                    <div id="readerStatus" class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Waiting for reader...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Panel: Current Tag Status -->
+            <div class="panel status-panel">
+                <h2>📊 Current Status</h2>
+
+                <div id="currentTagStatus" class="current-tag">
+                    <div class="status-icon">🎯</div>
+                    <p class="status-message">Place an NFC tag on the reader</p>
+                </div>
+
+                <div class="tag-info" id="tagInfo" style="display: none;">
+                    <div class="info-row">
+                        <span class="label">UID:</span>
+                        <span class="value" id="tagUid">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">URL:</span>
+                        <span class="value" id="tagUrl">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Status:</span>
+                        <span class="value" id="tagStatus">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Time:</span>
+                        <span class="value" id="tagTime">-</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalTags">0</div>
+                        <div class="stat-label">Total Tags</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-value" id="successTags">0</div>
+                        <div class="stat-label">Successful</div>
+                    </div>
+                    <div class="stat-card error">
+                        <div class="stat-value" id="failedTags">0</div>
+                        <div class="stat-label">Failed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="successRate">0%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Activity Log -->
+            <div class="panel log-panel">
+                <h2>📝 Activity Log</h2>
+                <div id="logContainer" class="log-container">
+                    <div class="log-entry info">
+                        <span class="log-time">--:--:--</span>
+                        <span class="log-message">System initialized</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom: Recent Tags Table -->
+        <div class="panel recent-tags-panel">
+            <h2>📋 Recent Tags</h2>
+            <div class="table-container">
+                <table id="recentTagsTable">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>UID</th>
+                            <th>Serial</th>
+                            <th>Batch</th>
+                            <th>Status</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentTagsBody">
+                        <tr>
+                            <td colspan="6" class="no-data">No tags processed yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

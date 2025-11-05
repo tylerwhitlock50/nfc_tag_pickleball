@@ -5,6 +5,7 @@
   "main": "write_and_lock.js",
   "scripts": {
     "start": "node write_and_lock.js",
+    "server": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": ["nfc", "acr122u", "raspberry-pi", "ndef"],
@@ -13,6 +14,8 @@
   "dependencies": {
     "nfc-pcsc": "^0.8.0",
     "ndef": "^0.2.0",
-    "minimist": "^1.2.8"
+    "minimist": "^1.2.8",
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
   }
 }
